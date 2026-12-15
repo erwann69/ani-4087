@@ -49,8 +49,10 @@ int main() {
             if (u < 0.0 || u >= 1.0 || v < 0.0 || v >= 1.0) {
                 std::printf("%lld HORS\n", i);
             } else {
-                const long long col = static_cast<long long>(std::floor(u * static_cast<double>(px)));
-                const long long lig = static_cast<long long>(std::floor(v * static_cast<double>(py)));
+                const long long col = static_cast<long long>(
+                    std::floor(u * static_cast<double>(px)));
+                const long long lig = static_cast<long long>(
+                    std::floor(v * static_cast<double>(py)));
                 std::printf("%lld PIXEL %lld %lld\n", i, col, lig);
                 ++touches;
             }
