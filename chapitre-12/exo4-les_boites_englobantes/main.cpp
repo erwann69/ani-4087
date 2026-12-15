@@ -17,7 +17,9 @@ struct Objet {
     std::int64_t hz;
 };
 
-std::pair<std::int64_t, std::int64_t> tournerCoin(std::int64_t dx, std::int64_t dz, std::int64_t k) {
+using Point2D = std::pair<std::int64_t, std::int64_t>;
+
+Point2D tournerCoin(std::int64_t dx, std::int64_t dz, std::int64_t k) {
     const std::int64_t quart = ((k % 4) + 4) % 4;
     switch (quart) {
         case 0:
@@ -34,7 +36,7 @@ std::pair<std::int64_t, std::int64_t> tournerCoin(std::int64_t dx, std::int64_t 
 bool estEliminee(std::int64_t minX, std::int64_t maxX,
                  std::int64_t minZ, std::int64_t maxZ,
                  const Vue& vue, std::int64_t f) {
-    const std::array<std::pair<std::int64_t, std::int64_t>, 4> coins = {{
+    const std::array<Point2D, 4> coins = {{
         {minX, minZ},
         {minX, maxZ},
         {maxX, minZ},
@@ -48,7 +50,7 @@ bool estEliminee(std::int64_t minX, std::int64_t maxX,
     for (const auto& coin : coins) {
         const std::int64_t dx = coin.first - vue.cx;
         const std::int64_t dz = coin.second - vue.cz;
-        const auto repere = tournerCoin(dx, dz, vue.k);
+        const Point2D repere = tournerCoin(dx, dz, vue.k);
         const std::int64_t rx = repere.first;
         const std::int64_t rz = repere.second;
 
