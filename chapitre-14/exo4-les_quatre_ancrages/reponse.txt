@@ -1,1 +1,6 @@
 
+La carte du lieu : Je garderais l'ancrage au monde (ou éventuellement à la main si l'on veut pouvoir la sortir devant soi à tout moment, mais l'ancrage au monde reste le plus logique pour une carte de lieu). Ancrée au monde, la carte reste rattachée à l'environnement et aide à se repérer dans l'espace sans encombrer le champ de vision en continu, tout en restant lisible lorsqu'on regarde vers elle ou qu'on s'en approche.
+
+Le corps : À l'image 2, la tête a tourné d'un quart de tour (lacet 1) mais sa position est toujours (0, 0) : le panneau ancré au corps reste donc en (0, -400) sans pivoter avec la tête et passe en HORS car il n'est plus dans le champ de vision avant. C'est exactement le comportement souhaité pour une ceinture d'outils ou un élément porté sur soi : il suit les déplacements du corps sans suivre les rotations de la tête, ce qui évite qu'il tourne devant les yeux quand on regarde ailleurs et permet de le retrouver à une position stable en baissant les yeux.
+
+La tête : Même si le panneau ancré à la tête est toujours VU, il suit chaque mouvement de la tête et s'éloigne dès qu'on essaie de le fixer directement du regard. De plus, un affichage collé en permanence au champ de vision gêne la lecture du décor, fatigue l'attention et rend la consultation inconfortable.
