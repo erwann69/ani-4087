@@ -1,0 +1,5 @@
+Ce qu'on entend : Aux images 4 à 6, même si le visiteur a avancé de quatre mètres, l'auditeur SANS reste coincé au point de départ : il entend donc la source loin devant lui (toujours autour de 3000 mm au lieu de 1000 à 1414 mm). En plus de la distance fausse, le côté s'inverse : à l'image 5, la source est entendue à DROITE alors qu'elle devrait être à GAUCHE, et à l'image 6, elle est entendue à GAUCHE alors qu'elle devrait être à DROITE.
+
+La correction : const Vec2 avec = {hx + decalage.x, hz + decalage.z};
+
+Pourquoi personne ne le signale : L'appel au système audio reçoit des coordonnées parfaitement valides (simplement celles de la tête seule sans le décalage), donc le programme compile et tourne sans aucune erreur ni avertissement. Comme le son reste audible et réagit quand même aux rotations de la tête, l'oubli passe facilement inaperçu si on ne vérifie pas explicitement le son après s'être déplacé au manche.
