@@ -1,0 +1,8 @@
+sans le test
+image 720 : lacet = 239.67 deg, vitesse = (0.00, 20.00, 0.00) deg/s, delta.w = 1.000000
+image 721 : lacet = 240.00 deg, vitesse = (0.00, -21580.00, 0.00) deg/s, delta.w = -0.999996
+image 722 : lacet = 240.33 deg, vitesse = (0.00, 20.00, 0.00) deg/s, delta.w = 1.000000
+avec le test
+image 720 : lacet = 239.67 deg, vitesse = (0.00, 20.00, 0.00) deg/s, delta.w = 1.000000
+image 721 : lacet = 240.00 deg, vitesse = (0.00, 20.00, 0.00) deg/s, delta.w = 0.999996
+image 722 : lacet = 240.33 deg, vitesse = (0.00, 20.00, 0.00) deg/s, delta.w = 1.000000
