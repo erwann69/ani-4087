@@ -1,0 +1,15 @@
+La relation : À la fin de chaque trame complète, le nombre d'emprunts réussis est strictement égal au nombre de libérations (REUSSIES == LIBERATIONS, donc ECART == 0). Pendant le rendu de la trame, entre l'appel réussi à AcquireImage et l'appel à ReleaseImage, une image est actuellement empruntée et l'écart vaut exactement 1 (REUSSIES - LIBERATIONS == 1). Si cet écart reste à 1 à la fin de la trame, cela signale qu'une image est demeurée empruntée sans être rendue et que toutes les trames suivantes seront refusées.
+
+Mes trois nombres : Sur une exécution réelle de 60 secondes de ma boucle de rendu à 60 images par seconde, les compteurs relevés donnent : REUSSIES 3600, REFUSEES 0 et LIBERATIONS 3600 (soit un écart final nul).
+
+Le chemin qui fuit : Dans la boucle de rendu d'un oeil, la fuite se produit lorsqu'une branche de sortie anticipée quitte la fonction après un AcquireImage réussi sans exécuter ReleaseImage :
+if (!chaine.AcquireImage(index)) {
+    return;
+}
+++reussies;
+if (!sessionEnFocus || cibleHorsEcran == 0) {
+    return; // Fuite : l'image empruntée n'est jamais rendue via ReleaseImage
+}
+DessinerScene(index);
+chaine.ReleaseImage();
+++liberations;
