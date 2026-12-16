@@ -1,0 +1,17 @@
+Images paires et impaires : Sur une chaîne à deux images avec l'alternance DPDPDPDP, les trames impaires (1, 3, 5, 7) utilisent le mode D et affichent l'image qui vient d'être peinte (positions 10, 30, 50, 70 mm), tandis que les trames paires (2, 4, 6, 8) utilisent le mode P et resoumettent l'emplacement précédent, affichant ainsi l'image de la trame impaire d'avant (positions 10, 30, 50, 70 mm). La caméra reste donc figée sur les trames paires (saut de 0 mm) puis bondit du double du pas sur les trames impaires (saut de 20 mm), ce qui provoque un tremblement visible (TREMBLE OUI).
+
+Avec une seule image : En relançant le programme avec n = 1 (entrée 1 8 0 10 et DPDPDPDP), on obtient la sortie suivante :
+1 10 -
+2 20 10
+3 30 10
+4 40 10
+5 50 10
+6 60 10
+7 70 10
+8 80 10
+SAUT MIN 10
+SAUT MAX 10
+TREMBLE NON
+Avec un seul emplacement dans la chaîne, (prochaine + 1 - 1) % 1 vaut toujours 0 avant comme après la libération : tous les modes pointent sur l'unique image peinte, le saut reste constant à 10 mm et le bogue est totalement masqué sur le simulateur.
+
+La bonne lecture : L'index de la dernière image relâchée (GetLastReleasedIndex) doit toujours être lu après ReleaseImage (mode D), jamais avant. ReleaseImage marque l'image courante comme prête pour le compositeur et fait avancer l'index de la prochaine image : lire l'index avant ReleaseImage désigne l'image de la trame précédente, alors que le lire après ReleaseImage désigne exactement l'image qui vient d'être rendue et libérée.
