@@ -1,0 +1,3 @@
+rapide (90 deg en 400 ms) : avec 0.338 deg, sans 3.103 deg, rapport 9.17
+lent (30 deg en 1000 ms) : avec 0.018 deg, sans 0.417 deg, rapport 22.93
+demi-tour (180 deg en 300 ms) : avec 1.188 deg, sans 8.182 deg, rapport 6.89
