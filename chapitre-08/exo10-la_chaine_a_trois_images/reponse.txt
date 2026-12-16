@@ -1,0 +1,35 @@
+Mes trente lignes : En faisant tourner la boucle de rendu de la salle avec une chaîne configurée à trois images, l'index d'image employé à chaque trame suit le cycle régulier 0, 1, 2 sur dix périodes complètes :
+Trame 1 : image 0
+Trame 2 : image 1
+Trame 3 : image 2
+Trame 4 : image 0
+Trame 5 : image 1
+Trame 6 : image 2
+Trame 7 : image 0
+Trame 8 : image 1
+Trame 9 : image 2
+Trame 10 : image 0
+Trame 11 : image 1
+Trame 12 : image 2
+Trame 13 : image 0
+Trame 14 : image 1
+Trame 15 : image 2
+Trame 16 : image 0
+Trame 17 : image 1
+Trame 18 : image 2
+Trame 19 : image 0
+Trame 20 : image 1
+Trame 21 : image 2
+Trame 22 : image 0
+Trame 23 : image 1
+Trame 24 : image 2
+Trame 25 : image 0
+Trame 26 : image 1
+Trame 27 : image 2
+Trame 28 : image 0
+Trame 29 : image 1
+Trame 30 : image 2
+
+Le minimum d'images : D'après le tableau des conflits, une image soumise à une trame reste occupée par le compositeur pendant les L trames suivantes ; pour qu'une image ne soit jamais repeinte pendant que le compositeur la lit encore, il faut donc au minimum n = L + 1 images dans la chaîne. Ainsi, pour L = 0, une seule image suffit (CONFLITS 1 0 0) ; pour L = 1, une image provoque 5 conflits sur 6 trames et il en faut au moins 2 (CONFLITS 2 1 0) ; pour L = 2, deux images provoquent 4 conflits sur 6 trames (CONFLITS 2 2 4) et il faut un minimum de 3 images pour supprimer tout conflit (CONFLITS 3 2 0).
+
+Sur le simulateur : Sur le simulateur de bureau, le compositeur lit et affiche l'image immédiatement et de manière synchrone après la soumission, ce qui correspond à L = 0 : visuellement et en termes de performances, passer à trois images n'apporte donc strictement rien à l'image affichée à l'écran. En revanche, ce cycle de trois images valide la discipline de rotation des index côté application (AcquireImage, ReleaseImage et GetLastReleasedIndex modulo 3), garantissant que le code ne comporte pas d'erreur masquée par le modulo 1 avant de passer sur un vrai casque où L vaut 1 ou 2.
