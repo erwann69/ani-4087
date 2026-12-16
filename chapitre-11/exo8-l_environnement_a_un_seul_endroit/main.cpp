@@ -55,6 +55,10 @@ std::string lireInterrupteur(const std::string& valeur) {
     return "OUI";
 }
 
+bool estSeparateurPose(char c) {
+    return c == ',' || c == ' ' || c == '\t';
+}
+
 bool lirePose(const std::string& valeur, std::array<std::int64_t, 5>& coords) {
     std::size_t pos = 0;
     std::size_t lus = 0;
@@ -67,8 +71,7 @@ bool lirePose(const std::string& valeur, std::array<std::int64_t, 5>& coords) {
         coords[lus] = nombre;
         ++lus;
 
-        while (pos < valeur.size() &&
-               (valeur[pos] == ',' || valeur[pos] == ' ' || valeur[pos] == '\t')) {
+        while (pos < valeur.size() && estSeparateurPose(valeur[pos])) {
             ++pos;
         }
     }
