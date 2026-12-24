@@ -1,0 +1,5 @@
+Le silence : En réseau, personne ne prévient lorsqu'il s'en va : un ordinateur débranché, une coupure Wi-Fi ou une application fermée brutalement n'envoie aucun message d'au revoir. La seule preuve qu'un hôte est toujours présent est qu'il continue d'émettre régulièrement, d'où le retrait basé sur l'âge de sa dernière balise reçue.
+
+Le délai : B02 a émis sa dernière balise à 1400 et a été retiré à 4500, soit 3100 ms plus tard (100 ms de plus que T = 3000). D'une part, à 4400, son âge valait exactement 3000 et le retrait exige un âge strictement supérieur à T ; d'autre part, le nettoyage n'est vérifié qu'à l'arrivée de l'événement suivant, ce qui retarde le constat du départ jusqu'au passage suivant.
+
+Le diagnostic : J'essaie d'abord une connexion directe en saisissant l'adresse IP manuellement. Si la connexion directe fonctionne alors qu'aucun hôte n'apparaît dans la liste, la faute vient du réseau (diffusion locale bloquée) et non du code de découverte.
