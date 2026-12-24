@@ -1,0 +1,5 @@
+La course : C'est la personne 1 qui obtient l'objet. Les deux ont envoyé PRENDRE au même instant (0 ms), mais la personne 1 a une latence de 5 ms contre 30 ms pour la personne 2 : sa demande arrive donc chez l'hôte dès 5 ms, avant celle de la personne 2 à 30 ms.
+
+L'arbitre : Si chacun décidait seul dès sa saisie sans attendre l'hôte, les deux personnes se croiraient propriétaires en même temps. Chacune enverrait alors sa propre position pour le même objet, ce qui provoquerait des conflits, des sauts incohérents ou un objet tiré dans deux directions opposées.
+
+L'injustice : La personne 1 envoie PRENDRE à 200 ms et sa demande n'a que 5 ms de latence, elle arrive donc chez l'hôte à 205 ms. Or le message LACHER envoyé par la personne 2 à 200 ms met 30 ms à arriver et n'est traité qu'à 230 ms : il est encore en route quand la demande de la personne 1 arrive. Aux yeux de l'hôte, l'objet appartient donc toujours à la personne 2 à 205 ms, et le PRENDRE est refusé.
