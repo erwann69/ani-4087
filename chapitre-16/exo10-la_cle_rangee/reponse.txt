@@ -1,0 +1,7 @@
+Date de création : 2026-12-29
+
+Empreinte : 35:B2:6E:A5:AD:21:6D:BA:DF:EB:43:B3:C3:27:56:93:1F:28:57:61:DF:F0:C9:E4:89:4B:5E:3C:8C:6F:5D:6F
+
+Les trois copies : La première copie se trouve sur mon PC de travail, en dehors du dépôt Git (C:/Users/erwan/cles-vr/ma-cle.jks). La deuxième copie est sur un stockage externe hors de ma machine (clé USB dédiée rangée à part). La troisième copie est dans une sauvegarde chiffrée hors ligne ou sur un espace personnel sécurisé différent du dépôt de code.
+
+Le mot de passe : Le mot de passe n'est enregistré dans aucun fichier à côté de la clé ni dans le dépôt Git. Il est conservé séparément dans mon gestionnaire de mots de passe chiffré (ou sur un support papier rangé dans un endroit distinct des copies de la clé).
