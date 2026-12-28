@@ -18,12 +18,15 @@ std::string RetirerCouleurs(const std::string& ligne) {
     res.reserve(ligne.size());
     std::size_t i = 0;
     while (i < ligne.size()) {
-        if (i + 2 < ligne.size() && ligne[i] == '^' &&
-            ligne[i + 1] == '[' && ligne[i + 2] == '[') {
+        const bool debut_seq = (i + 2 < ligne.size() && ligne[i] == '^' &&
+                                ligne[i + 1] == '[' && ligne[i + 2] == '[');
+        if (debut_seq) {
             std::size_t j = i + 3;
-            while (j < ligne.size() &&
-                   (std::isdigit(static_cast<unsigned char>(ligne[j])) ||
-                    ligne[j] == ';')) {
+            while (j < ligne.size()) {
+                const unsigned char ch = static_cast<unsigned char>(ligne[j]);
+                if (!std::isdigit(ch) && ch != ';') {
+                    break;
+                }
                 ++j;
             }
             if (j < ligne.size() && ligne[j] == 'm') {
