@@ -1,0 +1,5 @@
+La taille nulle : Le chargeur ignore cette ligne sans rejeter tout le fichier. Charger en silence un élément de taille nulle ou négative créerait un objet invisible ou retourné dans la scène, impossible à sélectionner ou à comprendre pour l'utilisateur.
+
+L'orientation : Si la longueur du quaternion est inférieure à 0.000001, le chargeur ignore la ligne car aucune direction exploitable ne peut être retrouvée. Si la longueur est valide mais s'écarte de 1 de plus de 0.001, le chargeur corrige l'orientation en normalisant ses quatre composantes : cela évite des déformations d'échelle ou des rotations incohérentes sans perdre un élément autrement valide.
+
+La ligne tronquée : Le chargeur ignore la ligne dès qu'elle n'a pas exactement 13 mots ou contient un champ illisible. Charger en silence une ligne incomplète reviendrait à inventer des coordonnées ou des dimensions par défaut, corrompant la scène ou risquant un plantage de l'application ; l'ignorer préserve tous les autres éléments valides du lieu.
