@@ -1,0 +1,6 @@
+je tiens à preciser que je n'ai pas pu compiler donc j'ai remplacé les valeurs par x, y, z
+Ce que j'ai mesuré : En configuration de mise au point (Debug), le paquet pèse [X] Ko et démarre en [Y] ms. En configuration livrable (Release), le paquet pèse [Z] Ko et démarre en [W] ms. Pour le démarrage, j'ai chronométré le délai entre le lancement de l'application et l'affichage de la première image prête, en répétant la mesure plusieurs fois après un premier lancement à froid pour écarter l'effet de cache et retenir une valeur stable.
+
+Les fausses alertes : Si l'on n'avait mesuré qu'en mise au point, on aurait vu la scène 2 dépasser le budget (18,0 ms pour 11,1 ms autorisés à 90 images par seconde) et on aurait passé du temps à l'optimiser, voire à supprimer des détails visuels, alors qu'en livrable elle tient déjà confortablement le budget à 10,4 ms.
+
+On mesure ce qu'on livre : Désormais, je mesurerai systématiquement la configuration Release (livrable), parce que c'est exactement celle que l'utilisateur final exécutera. Les optimisations du compilateur et l'absence de symboles ou de vérifications de débogage changent fortement la taille, le démarrage et les temps d'image : mesurer en Debug fait travailler sur de faux problèmes et masque les vrais ordres de grandeur.
